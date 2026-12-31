@@ -1,0 +1,31 @@
+/*
+|--------------------------------------------------------------------------
+| tools.ignore-me.com layout
+|--------------------------------------------------------------------------
+| The theme (tokens and components) is ignore-me.css, loaded before this
+| file in index.html. Only what is specific to this site lives here: the
+| sidebar width and the main area that scrolls next to it.
+*/
+
+:root {
+    --sidebar-w: 232px;
+}
+
+body {
+    min-width: 360px;
+    overflow: hidden;
+}
+
+main {
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 48px 56px 80px;
+}
+
+/* Sidebar turns into a 48px top bar */
+@media only screen and (max-width: 1050px) {
+    main {
+        padding: 72px 20px 48px;
+    }
+}

@@ -1,0 +1,1048 @@
+/*
+|--------------------------------------------------------------------------
+| ignore-me.css
+|--------------------------------------------------------------------------
+| The Ignore Me look in one file. Link it and plain HTML (buttons, inputs,
+| selects, checkboxes, tables, dialogs, code, details, progress …) looks
+| like Ignore Me; the classes below add the Ignore Me components.
+|
+|   <link rel="stylesheet" href="/ignore-me.css">
+|   <html data-theme="accessible">   bigger, high-contrast theme
+|
+| Nothing is downloaded: no fonts, images or other hosts.
+| Guideline: DESIGN.md. Every component: ignore-me-demo.html.
+*/
+
+
+/*
+|--------------------------------------------------------------------------
+| Tokens
+|--------------------------------------------------------------------------
+| Change a token here instead of writing colors or sizes in a page.
+*/
+
+:root {
+    --bg: #0e0e0e;
+    --sunken: #0a0a0a;
+    --surface: #121212;
+    --field: #151515;
+    --hover: #181818;
+    --active: #1e1e1e;
+    --line: #212121;
+    --border: #2c2c2c;
+    --border-strong: #3e3e3e;
+
+    --text: #e6e6e6;
+    --text-2: #b4b4b4;
+    --muted: #7c7c7c;
+    --faint: #555555;
+
+    --primary: #e6e6e6;
+    --primary-text: #0e0e0e;
+    --ok: #8dbb8d;
+    --warn: #d2ad62;
+    --err: #d97a7a;
+    --focus: #9a9a9a;
+
+    --font: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --fs-xs: 13px;
+    --fs-sm: 14px;
+    --fs: 16px;
+    --fs-lg: 20px;
+    --fs-xl: 34px;
+
+    --radius: 4px;
+    --radius-lg: 6px;
+    --control-h: 30px;
+
+    color-scheme: dark;
+    scrollbar-color: var(--border-strong) transparent;
+}
+
+/* Accessible theme: black, bigger sans-serif text, stronger contrast, links in their own color. */
+:root[data-theme="accessible"] {
+    --bg: #000000;
+    --sunken: #000000;
+    --surface: #0b0b0b;
+    --field: #000000;
+    --hover: #1a1a1a;
+    --active: #262626;
+    --line: #3a3a3a;
+    --border: #6a6a6a;
+    --border-strong: #b0b0b0;
+
+    /* The other text colors are mixed from --text, so a text color set on <html> recolors all text. */
+    --text: #ffffff;
+    --text-2: color-mix(in srgb, var(--text) 95%, var(--bg));
+    --muted: color-mix(in srgb, var(--text) 80%, var(--bg));
+    --faint: color-mix(in srgb, var(--text) 66%, var(--bg));
+    --link: #a8d1ff;
+
+    --primary: #ffffff;
+    --primary-text: #000000;
+    --ok: #a6e3a6;
+    --warn: #ffd27a;
+    --err: #ffa3a3;
+    --focus: #ffffff;
+
+    --font: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --fs-xs: 15px;
+    --fs-sm: 16px;
+    --fs: 18px;
+    --fs-lg: 24px;
+    --fs-xl: 38px;
+    --control-h: 36px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Base
+|--------------------------------------------------------------------------
+*/
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    font-family: var(--font);
+    font-size: var(--fs);
+    line-height: 1.5;
+
+    color: var(--text);
+    background-color: var(--bg);
+
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+
+/* Accessible theme: links in their own color with a thick underline. :where keeps it weak, so menus, tabs and .button keep their look. */
+:where(:root[data-theme="accessible"]) a {
+    color: var(--link);
+    text-decoration: underline 2px;
+}
+
+:focus-visible {
+    outline: 1px solid var(--focus);
+    outline-offset: 2px;
+}
+
+::selection {
+    background-color: #3a3a3a;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+h1 {
+    margin: 0;
+    font-size: var(--fs-lg);
+    font-weight: 500;
+}
+
+h2 {
+    margin: 32px 0 12px;
+    font-size: var(--fs);
+    font-weight: 500;
+}
+
+h3,
+h4 {
+    margin: 0 0 8px;
+    font-size: var(--fs);
+    font-weight: 500;
+}
+
+/* Paragraphs have no margin; use .prose for long text. */
+p {
+    margin: 0;
+}
+
+strong,
+b {
+    font-weight: 500;
+}
+
+small {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+}
+
+mark {
+    color: var(--text);
+    background-color: color-mix(in srgb, var(--warn) 30%, transparent);
+    border-radius: 2px;
+}
+
+abbr[title] {
+    text-decoration: underline dotted var(--muted);
+    cursor: help;
+}
+
+hr {
+    margin: 24px 0;
+    border: none;
+    border-top: 1px solid var(--line);
+}
+
+blockquote {
+    margin: 0;
+    padding: 2px 0 2px 14px;
+    color: var(--text-2);
+    border-left: 2px solid var(--border-strong);
+}
+
+code,
+kbd,
+samp,
+pre {
+    font-family: var(--mono);
+}
+
+/* Inline code, like a hostname in a sentence */
+:not(pre) > code,
+kbd {
+    padding: 1px 5px;
+    background-color: var(--sunken);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+}
+
+kbd {
+    border-color: var(--border);
+    border-bottom-width: 2px;
+}
+
+/* Raw output and records */
+pre,
+.code {
+    margin: 0;
+    padding: 12px 14px;
+    overflow-x: auto;
+
+    font-size: var(--fs-sm);
+    color: var(--text);
+    background-color: var(--sunken);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Page layout and text helpers
+|--------------------------------------------------------------------------
+*/
+
+.page {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+/* Title and description on the left, page actions on the right */
+.page-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-head .actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.desc {
+    margin-top: 6px;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.faint {
+    color: var(--faint);
+}
+
+.ok-text {
+    color: var(--ok);
+}
+
+.warn-text {
+    color: var(--warn);
+}
+
+.err-text {
+    color: var(--err);
+}
+
+.hint {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+}
+
+/* Long text like Privacy or Impressum: <div class="page prose"> */
+.prose {
+    max-width: 720px;
+    line-height: 1.7;
+}
+
+.prose h2 {
+    margin: 32px 0 8px;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote {
+    margin: 0 0 12px;
+    color: var(--text-2);
+}
+
+.prose strong {
+    color: var(--text);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Buttons
+|--------------------------------------------------------------------------
+| Outlined by default. One .primary (light, filled) per screen area.
+*/
+
+button,
+.button,
+input:where([type="submit"], [type="button"], [type="reset"]),
+input[type="file"]::file-selector-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    height: var(--control-h);
+    padding: 0 12px;
+
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+    text-decoration: none;
+
+    color: var(--text);
+    background-color: transparent;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+button:hover,
+.button:hover,
+input:where([type="submit"], [type="button"], [type="reset"]):hover,
+input[type="file"]::file-selector-button:hover {
+    background-color: var(--hover);
+    border-color: var(--border-strong);
+}
+
+button:active,
+.button:active,
+input:where([type="submit"], [type="button"], [type="reset"]):active {
+    background-color: var(--active);
+}
+
+button:disabled,
+input:where([type="submit"], [type="button"], [type="reset"]):disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background-color: transparent;
+    border-color: var(--border);
+}
+
+button.primary,
+.button.primary,
+input.primary {
+    font-weight: 500;
+    color: var(--primary-text);
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+button.primary:hover,
+.button.primary:hover,
+input.primary:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+}
+
+button.primary:disabled,
+input.primary:disabled {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Delete, clear all */
+button.danger,
+.button.danger {
+    color: var(--err);
+    border-color: color-mix(in srgb, var(--err) 40%, transparent);
+}
+
+button.danger:hover,
+.button.danger:hover {
+    border-color: var(--err);
+}
+
+/* Text-only action in a row, like "Edit" */
+button.link {
+    height: auto;
+    padding: 0;
+    color: var(--text-2);
+    border: none;
+}
+
+button.link:hover {
+    color: var(--text);
+    background: none;
+    text-decoration: underline;
+}
+
+/* Square icon button: always give it aria-label and title */
+button.icon {
+    width: var(--control-h);
+    padding: 0;
+}
+
+button svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Inputs
+|--------------------------------------------------------------------------
+*/
+
+/* Every text-like input (text, search, number, email, url, password, tel, date, time …) */
+input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="image"], [type="hidden"])),
+select,
+textarea {
+    width: 100%;
+    height: var(--control-h);
+    padding: 0 10px;
+
+    font-size: var(--fs);
+    color: var(--text);
+    background-color: var(--field);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+}
+
+textarea {
+    height: auto;
+    padding: 8px 10px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--border-strong);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+    border-color: color-mix(in srgb, var(--err) 60%, transparent);
+}
+
+::placeholder {
+    color: var(--faint);
+}
+
+select {
+    appearance: none;
+    padding-right: 28px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%237c7c7c'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    cursor: pointer;
+}
+
+select[multiple],
+select[size] {
+    height: auto;
+    padding: 4px;
+    background-image: none;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex: none;
+
+    width: 14px;
+    height: 14px;
+    margin: 0;
+
+    background-color: var(--field);
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+
+    cursor: pointer;
+}
+
+input[type="radio"] {
+    border-radius: 50%;
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+input[type="checkbox"]:checked::after {
+    content: "";
+    width: 4px;
+    height: 8px;
+    border: solid var(--primary-text);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+}
+
+input[type="radio"]:checked::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--primary-text);
+}
+
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* On/off setting: <input type="checkbox" class="switch"> */
+input[type="checkbox"].switch {
+    place-content: center start;
+    width: 28px;
+    height: 16px;
+    padding: 0 2px;
+    border-radius: 8px;
+    background-color: var(--border);
+    border-color: var(--border);
+}
+
+input[type="checkbox"].switch::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--muted);
+    transform: none;
+    transition: margin 0.15s;
+}
+
+input[type="checkbox"].switch:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+input[type="checkbox"].switch:checked::after {
+    margin-left: 12px;
+    background-color: var(--primary-text);
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--text-2);
+}
+
+input[type="color"] {
+    width: var(--control-h);
+    height: var(--control-h);
+    padding: 3px;
+    background-color: var(--field);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 2px;
+}
+
+input[type="color"]::-moz-color-swatch {
+    border: none;
+    border-radius: 2px;
+}
+
+input[type="file"] {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 10px;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 10px 16px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+legend {
+    padding: 0 6px;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+}
+
+progress,
+meter {
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    vertical-align: middle;
+    background-color: var(--line);
+    border: none;
+    border-radius: 3px;
+}
+
+progress::-webkit-progress-bar {
+    background-color: var(--line);
+}
+
+progress::-webkit-progress-value {
+    background-color: var(--text-2);
+}
+
+progress::-moz-progress-bar {
+    background-color: var(--text-2);
+}
+
+meter::-webkit-meter-bar {
+    height: 6px;
+    background: var(--line);
+    border: none;
+    border-radius: 3px;
+}
+
+meter::-webkit-meter-optimum-value {
+    background: var(--ok);
+}
+
+meter::-webkit-meter-suboptimum-value {
+    background: var(--warn);
+}
+
+meter::-webkit-meter-even-less-good-value {
+    background: var(--err);
+}
+
+meter:-moz-meter-optimum::-moz-meter-bar {
+    background: var(--ok);
+}
+
+meter:-moz-meter-sub-optimum::-moz-meter-bar {
+    background: var(--warn);
+}
+
+meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+    background: var(--err);
+}
+
+/* A label above its control: <label class="field"><span class="label">…</span><input></label> */
+.field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.field > .label,
+.label {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+}
+
+/* A checkbox, radio or switch with its text: <label class="check"><input type="checkbox"> Text</label> */
+.check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Dashed file picker: <label class="drop"><span>…</span><input type="file" hidden></label>. Add .over while files are dragged over the page. */
+.drop {
+    display: grid;
+    gap: 4px;
+    padding: 20px 12px;
+    text-align: center;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.drop:hover,
+.drop.over {
+    border-color: var(--text-2);
+    background-color: var(--hover);
+}
+
+/* Choice between a few options: <div class="segmented"><button class="active"> */
+.segmented {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.segmented button.active {
+    color: var(--text);
+    background-color: var(--active);
+    border-color: var(--border-strong);
+}
+
+/* Input with its button on one line, like a search */
+.input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.input-row input {
+    flex: 1;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Containers
+|--------------------------------------------------------------------------
+*/
+
+/* Bordered group of settings */
+.panel {
+    padding: 14px 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.panel + .panel {
+    margin-top: 12px;
+}
+
+dialog {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+    padding: 16px 18px;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+summary {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    cursor: pointer;
+}
+
+summary:hover,
+details[open] > summary {
+    color: var(--text);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Data
+|--------------------------------------------------------------------------
+*/
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    padding-bottom: 8px;
+    font-size: var(--fs-xs);
+    text-align: left;
+    color: var(--muted);
+}
+
+th {
+    padding: 8px 16px 8px 0;
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    text-align: left;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 7px 16px 7px 0;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+/* Right-aligned numbers in a table column */
+td.num,
+th.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Key / value rows for results: <dl class="kv"><dt>Key</dt><dd>Value</dd></dl> */
+.kv {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    margin: 0;
+}
+
+.kv > dt,
+.kv > dd {
+    margin: 0;
+    padding: 7px 16px 7px 0;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+.kv > dt {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+}
+
+/* Status of a finding: <span class="badge ok|warn|err"> */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 6px;
+
+    font-size: var(--fs-xs);
+    line-height: 1;
+    white-space: nowrap;
+
+    color: var(--text-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.badge.ok {
+    color: var(--ok);
+    border-color: color-mix(in srgb, var(--ok) 35%, transparent);
+}
+
+.badge.warn {
+    color: var(--warn);
+    border-color: color-mix(in srgb, var(--warn) 35%, transparent);
+}
+
+.badge.err {
+    color: var(--err);
+    border-color: color-mix(in srgb, var(--err) 35%, transparent);
+}
+
+/* Views of the same data: <div class="tabs"><button class="active"> */
+.tabs {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    /* the line is a shadow under the tabs, so the active tab's border covers it without overflowing */
+    box-shadow: inset 0 -1px 0 var(--border);
+}
+
+.tabs > button,
+.tabs > a {
+    height: auto;
+    padding: 8px 0;
+
+    font-size: var(--fs);
+    text-decoration: none;
+    color: var(--muted);
+    background: none;
+
+    border: none;
+    border-bottom: 1px solid transparent;
+    border-radius: 0;
+}
+
+.tabs > button:hover,
+.tabs > a:hover {
+    color: var(--text);
+    background: none;
+}
+
+.tabs > .active {
+    color: var(--text);
+    border-bottom-color: var(--text);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Feedback
+|--------------------------------------------------------------------------
+*/
+
+/* Small "?" with an explanation on hover: <span class="help" data-tip="…" tabindex="0"> */
+.help {
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    width: 14px;
+    height: 14px;
+
+    font-size: 9px;
+    color: var(--muted);
+
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    cursor: help;
+}
+
+.help::before {
+    content: "?";
+}
+
+.help:hover::after,
+.help:focus::after {
+    content: attr(data-tip);
+    position: absolute;
+    z-index: 20;
+    top: 20px;
+    left: -8px;
+    width: max-content;
+    max-width: 260px;
+    padding: 8px 10px;
+
+    font-size: var(--fs-xs);
+    line-height: 1.5;
+    white-space: normal;
+    color: var(--text-2);
+    background-color: var(--surface);
+
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+}
+
+/* Nothing here yet */
+.empty {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+}
+
+/* Loading: <span class="spinner" aria-label="Loading"></span> */
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--border);
+    border-top-color: var(--text-2);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+
+    .spinner {
+        animation-duration: 3s;
+    }
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Small screens
+|--------------------------------------------------------------------------
+*/
+
+@media only screen and (max-width: 710px) {
+    .page-head {
+        flex-direction: column;
+    }
+
+    .kv {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kv > dt {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+}

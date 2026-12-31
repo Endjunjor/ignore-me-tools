@@ -1,0 +1,101 @@
+; Test records for the Mail Check page. Each name below is one scenario: type it
+; into the page (e.g. good.test). Edit freely and restart the test environment to try
+; your own. Names starting with "_" and names deeper than <name>.test are helpers.
+; .test is reserved for testing, so none of these can clash with real domains.
+$ORIGIN test.
+$TTL 300
+
+; ===== everything set up (mail server is Google's, so the port 25 check is real) =====
+good                  TXT "v=spf1 include:_provider.test ip4:192.0.2.0/24 -all"
+good                  MX 10 gmail-smtp-in.l.google.com.
+_dmarc.good           TXT "v=DMARC1; p=reject; rua=mailto:dmarc@good.test"
+google._domainkey.good TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtYfu4An/4OlU6txuBZlUdtmGkpzSCWwB9oxB7mrAhZnSKzW9wZzaMBshPO28lH6L2BbHGd4S6/afIjs3fgUfN9HlxK0Pd9d04VZ+cC8DvEVDtDyyGQCh/Ycu42R4U/jeq+J/Za5slki1OA4GxR6o9Qm/zA+et3fevnIjfiR+66ZBjY5aZB1zEzndsFn0" "JqfLWHA/3PT7/jNAhEgBaufPJptvQaVNmPpDqPW4VSoUUUP9SMwH19fsVrdqjs2oiseL3I1gmTc7bPmMyVt8b/70mNXz+4XvDcxAcEbX4FGIFruemdyuN7qtkRR6NDL+awinWptFB0DCXVm2flzxz/DU5wIDAQAB"
+_provider             TXT "v=spf1 ip4:198.51.100.0/24 ip6:2001:db8::/48 ~all"
+; sub.good has no records of its own: DMARC falls back to good.test
+sub.good              MX 10 gmail-smtp-in.l.google.com.
+
+; ===== mail servers (MX) =====
+nomx                  A  192.0.2.80
+nomail                TXT "v=spf1 -all"
+nullmx                MX 0 .
+mxip                  MX 10 192.0.2.25.
+mxcname               MX 10 alias.mxcname.test.
+alias.mxcname         CNAME gmail-smtp-in.l.google.com.
+mxprivate             MX 10 mail.mxprivate.test.
+mail.mxprivate        A  10.0.0.25
+mxdead                MX 10 mail.mxdead.test.
+mail.mxdead           A  192.0.2.25
+mxnoaddr              MX 10 mail.mxnoaddr.test.
+
+; ===== DMARC =====
+dmarcnone             TXT "v=spf1 -all"
+_dmarc.dmarcnone      TXT "v=DMARC1; p=none"
+_dmarc.dmarcbad       TXT "v=DMARC1; p=block; pct=200; adkim=x; rua=dmarc@dmarcbad.test; foo=1"
+_dmarc.dmarcrua       TXT "v=DMARC1; p=quarantine; pct=50; rua=mailto:reports@reports-elsewhere.test"
+_dmarc.dmarctwo       TXT "v=DMARC1; p=reject"
+_dmarc.dmarctwo       TXT "v=DMARC1; p=none"
+_dmarc.dmarcsub       TXT "v=DMARC1; p=reject; sp=none; rua=mailto:d@dmarcsub.test"
+; the record names above need a parent so they show in the scenario list
+dmarcbad              TXT "v=spf1 -all"
+dmarcrua              TXT "v=spf1 -all"
+dmarctwo              TXT "v=spf1 -all"
+dmarcsub              TXT "v=spf1 -all"
+
+; ===== DKIM =====
+dkimweak              TXT "v=spf1 -all"
+selector1._domainkey.dkimweak TXT "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDKJzc937Zpv3ExlvtvgELNmTurCLs01wJUlGjrWHrCd50pN1I6KQyHWu+Y+LeYHhFtPcomsz+32XDOpTNn9p3ukwZSfR4RcR+9tRp4BxDGdQjWbFIEi92gvGF1+L9yulIAJ7e2htcb6rddriibeTOCY3N00JTNIY9BKfx/MREIpwIDAQAB"
+s1._domainkey.dkimweak TXT "v=DKIM1; p="
+; dkimcustom's key is on a selector nobody guesses: enter "mysel2026" in the selector field
+dkimcustom            TXT "v=spf1 -all"
+mysel2026._domainkey.dkimcustom TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5qW7pwptmS+tE6AfH7lQFQNn6caZAytHkbcsRH3lNPRk0MAYss2xOd+GVlwhu86tSk77vPertlNYVivuBc1g7nX9jCRfFa1U9lVL4ImJ7QL/uHhaLOFxww/X80lzf1eM8bdFvKaWUhlfcSDqHaEHERrRU4cBrhNMQRVpNJRRa3XiiKulbsYVGYMxclWV" "SzmXtkMxx3xtURl7Fypro6AV7tVx4vIwVh4OmC1mP1KeFXcdO0jztuIbaml52GB24fcwEMuAxIJA8j+YnGDru5Ups+M232RvCEwRKF7zll95hfoULGmaJIjf70gs46MHlHJA4jkf1hHXJZxzW2++i3UD4wIDAQAB"
+dkimbroken            TXT "v=spf1 -all"
+default._domainkey.dkimbroken TXT "v=DKIM1; k=rsa; t=y; h=sha1; p=notbase64!!"
+k1._domainkey.dkimbroken TXT "v=DKIM1; k=dsa; p=AAAA"
+
+; ===== SPF: problems =====
+none                  TXT "google-site-verification=abc123"
+two                   TXT "v=spf1 ip4:192.0.2.1 -all"
+two                   TXT "v=spf1 include:_provider.test ~all"
+plusall               TXT "v=spf1 +all"
+includeplusall        TXT "v=spf1 include:_open.test -all"
+_open                 TXT "v=spf1 all"
+toomany               TXT "v=spf1 include:_l1.test include:_l2.test include:_l3.test include:_l4.test include:_l5.test include:_l6.test include:_l7.test include:_l8.test include:_l9.test include:_l10.test include:_l11.test -all"
+loop                  TXT "v=spf1 include:_loop.test -all"
+_loop                 TXT "v=spf1 include:loop.test -all"
+missing               TXT "v=spf1 include:_gone.test -all"
+nospfinclude          TXT "v=spf1 include:none.test -all"
+typo                  TXT "v=spf1 include=_provider.test -all"
+badip                 TXT "v=spf1 ip4:300.1.1.1 ip6:192.0.2.1 ip4:192.0.2.0/33 ip4:0.0.0.0/0 -all"
+unknown               TXT "v=spf1 ip:192.0.2.1 a/40 include -all"
+voids                 TXT "v=spf1 a:_x.test a:_y.test mx:_z.test -all"
+redirecttwice         TXT "v=spf1 redirect=_provider.test redirect=good.test"
+
+; ===== SPF: warnings =====
+neutral               TXT "v=spf1 ip4:192.0.2.1 ?all"
+noall                 TXT "v=spf1 ip4:192.0.2.1"
+afterall              TXT "v=spf1 -all ip4:192.0.2.1 redirect=_provider.test"
+nearlimit             TXT "v=spf1 include:_l1.test include:_l2.test include:_l3.test include:_l4.test include:_l5.test include:_l6.test include:_l7.test include:_l8.test include:_l9.test -all"
+duplicate             TXT "v=spf1 include:_provider.test include:_mid.test -all"
+_mid                  TXT "v=spf1 include:_provider.test -all"
+ptr                   TXT "v=spf1 ptr -all"
+ranges                TXT "v=spf1 ip4:10.0.0.0/8 ip4:192.168.1.1 ip6:2001::/16 -all"
+merged                TXT "v=spf1 ip4:192.0.2.1 v=spf1 -all"
+lookalike             TXT "v=spf1 -all"
+lookalike             TXT "spf2.0/pra ip4:192.0.2.1 -all"
+long                  TXT "v=spf1 ip4:192.0.2.1 ip4:192.0.2.2 ip4:192.0.2.3 ip4:192.0.2.4 ip4:192.0.2.5 ip4:192.0.2.6 ip4:192.0.2.7 ip4:192.0.2.8 ip4:192.0.2.9 ip4:192.0.2.10 ip4:192.0.2.11 ip4:192.0.2.12 ip4:192.0.2.13 ip4:192.0.2.14 ip4:192.0.2.15 ip4:192.0.2.16 ip4:192.0.2." "17 ip4:192.0.2.18 ip4:192.0.2.19 ip4:192.0.2.20 ip4:192.0.2.21 ip4:192.0.2.22 ip4:192.0.2.23 ip4:192.0.2.24 ip4:192.0.2.25 ip4:192.0.2.26 ip4:192.0.2.27 ip4:192.0.2.28 ip4:192.0.2.29 ip4:192.0.2.30 ip4:192.0.2.31 ip4:192.0.2.32 ip4:192.0.2.33 ip4:192" ".0.2.34 -all"
+unknownmod            TXT "v=spf1 ip4:192.0.2.1 foo=bar -all"
+macro                 TXT "v=spf1 exists:%{i}._provider.test include:%{d}._x.test -all"
+redirect              TXT "v=spf1 redirect=_provider.test"
+
+; helpers for toomany / nearlimit
+_l1                  TXT "v=spf1 -all"
+_l2                  TXT "v=spf1 -all"
+_l3                  TXT "v=spf1 -all"
+_l4                  TXT "v=spf1 -all"
+_l5                  TXT "v=spf1 -all"
+_l6                  TXT "v=spf1 -all"
+_l7                  TXT "v=spf1 -all"
+_l8                  TXT "v=spf1 -all"
+_l9                  TXT "v=spf1 -all"
+_l10                  TXT "v=spf1 -all"
+_l11                  TXT "v=spf1 -all"

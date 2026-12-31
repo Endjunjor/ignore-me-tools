@@ -1,0 +1,98 @@
+<svg width="512" height="512" viewBox="0 0 512 512"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <g fill="none"
+     stroke="#FFFFFF"
+     stroke-width="12"
+     stroke-linecap="round"
+     transform="translate(256 256) scale(2) translate(-256 -256)">
+
+    <!-- MIDDLE -->
+    <path d="M156 256 L356 256"
+          pathLength="100"
+          stroke-dasharray="110 110">
+
+      <animate
+        id="middleOut"
+        attributeName="stroke-dashoffset"
+        from="0"
+        to="-110"
+        dur="1.6s"
+        begin="0s;middleIn.end+0.8s"
+        calcMode="spline"
+        keySplines="0.4 0 0.2 1"
+        fill="freeze"/>
+
+      <animate
+        id="middleIn"
+        attributeName="stroke-dashoffset"
+        from="110"
+        to="0"
+        dur="1.6s"
+        begin="middleOut.end+0.15s"
+        calcMode="spline"
+        keySplines="0.4 0 0.2 1"
+        fill="freeze"/>
+    </path>
+
+
+    <!-- TOP -->
+    <path d="M196 210 L316 210"
+          pathLength="100"
+          stroke-dasharray="110 110">
+
+      <animate
+        id="topOut"
+        attributeName="stroke-dashoffset"
+        from="0"
+        to="-110"
+        dur="1.1s"
+        begin="middleOut.begin"
+        calcMode="spline"
+        keySplines="0.4 0 0.2 1"
+        fill="freeze"/>
+
+      <animate
+        id="topIn"
+        attributeName="stroke-dashoffset"
+        from="110"
+        to="0"
+        dur="1.1s"
+        begin="middleIn.begin"
+        calcMode="spline"
+        keySplines="0.4 0 0.2 1"
+        fill="freeze"/>
+    </path>
+
+
+    <!-- BOTTOM -->
+    <path d="M196 302 L316 302"
+          pathLength="100"
+          stroke-dasharray="110 110">
+
+      <animate
+        id="bottomOut"
+        attributeName="stroke-dashoffset"
+        from="0"
+        to="-110"
+        dur="1.1s"
+        begin="middleOut.begin+0.35s"
+        calcMode="spline"
+        keySplines="0.4 0 0.2 1"
+        fill="freeze"/>
+
+      <animate
+        id="bottomIn"
+        attributeName="stroke-dashoffset"
+        from="110"
+        to="0"
+        dur="1.1s"
+        begin="middleIn.begin+0.35s"
+        calcMode="spline"
+        keySplines="0.4 0 0.2 1"
+        fill="freeze"/>
+    </path>
+
+  </g>
+
+</svg>

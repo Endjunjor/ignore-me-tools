@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<!-- Every component of ignore-me.css on one page. Dev only: npm run dev, then open /ignore-me-demo.html. Not part of the build. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ignore-me.css components</title>
+    <link rel="stylesheet" href="/ignore-me.css">
+    <style>
+        body {
+            padding: 48px 24px 80px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 12px;
+        }
+
+        .stack {
+            display: grid;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="page-head">
+            <div>
+                <h1>ignore-me.css</h1>
+                <p class="desc">Every component on one page. Plain HTML is styled without classes; classes add the Ignore Me components.</p>
+            </div>
+            <div class="actions">
+                <button type="button" id="theme" aria-pressed="false">Accessible theme: off</button>
+                <button type="button" class="primary">Primary action</button>
+            </div>
+        </div>
+
+        <h2>Buttons</h2>
+        <div class="row">
+            <button type="button">Default</button>
+            <button type="button" class="primary">Primary</button>
+            <button type="button" class="danger">Delete</button>
+            <button type="button" class="link">Edit</button>
+            <button type="button" class="icon" aria-label="Remove" title="Remove">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+            </button>
+            <button type="button" disabled>Disabled</button>
+            <a class="button" href="#buttons">Link as button</a>
+            <input type="submit" value="Submit input">
+        </div>
+
+        <h2>Inputs</h2>
+        <div class="grid">
+            <label class="field">
+                <span class="label">Text</span>
+                <input type="text" placeholder="ignore-me.com">
+            </label>
+            <label class="field">
+                <span class="label">Password</span>
+                <input type="password" value="secret">
+            </label>
+            <label class="field">
+                <span class="label">Number</span>
+                <input type="number" value="24">
+            </label>
+            <label class="field">
+                <span class="label">Date</span>
+                <input type="date">
+            </label>
+            <label class="field">
+                <span class="label">Select</span>
+                <select>
+                    <option>A record</option>
+                    <option>AAAA record</option>
+                    <option>MX record</option>
+                </select>
+            </label>
+            <label class="field">
+                <span class="label">Required (type, then clear)</span>
+                <input type="email" required placeholder="name@example.com">
+            </label>
+            <label class="field">
+                <span class="label">Disabled</span>
+                <input type="text" value="Read only" disabled>
+            </label>
+            <label class="field">
+                <span class="label">File</span>
+                <input type="file">
+            </label>
+        </div>
+
+        <div class="stack" style="margin-top: 16px">
+            <label class="field">
+                <span class="label">Textarea</span>
+                <textarea rows="3">v=spf1 include:_spf.google.com -all</textarea>
+            </label>
+
+            <form class="input-row" onsubmit="return false">
+                <input type="text" placeholder="Search records" aria-label="Search records">
+                <button class="primary">Search</button>
+            </form>
+        </div>
+
+        <h2>Choices</h2>
+        <div class="stack">
+            <div class="row">
+                <label class="check"><input type="checkbox" checked> Uppercase</label>
+                <label class="check"><input type="checkbox"> Symbols</label>
+                <label class="check"><input type="radio" name="r" checked> Proxy</label>
+                <label class="check"><input type="radio" name="r"> DNS only</label>
+                <label class="check"><input type="checkbox" class="switch" checked> Enabled</label>
+                <label class="check"><input type="checkbox" class="switch"> Disabled</label>
+            </div>
+            <div class="segmented">
+                <button type="button" class="active">Center</button>
+                <button type="button">Tiled</button>
+                <button type="button">Top</button>
+            </div>
+            <div class="row">
+                <input type="range" value="40" style="max-width: 240px" aria-label="Size">
+                <input type="color" value="#d97a7a" aria-label="Color">
+            </div>
+            <label class="drop">
+                <span>Drop files here</span>
+                <span class="hint">or click to choose</span>
+                <input type="file" hidden>
+            </label>
+        </div>
+
+        <h2>Containers</h2>
+        <div class="grid">
+            <div class="panel">
+                <h3>Panel</h3>
+                <p class="muted">A bordered group of settings.</p>
+            </div>
+            <fieldset>
+                <legend>Fieldset</legend>
+                <label class="check"><input type="checkbox" checked> Add to every page</label>
+            </fieldset>
+            <div class="panel">
+                <h3>Dialog</h3>
+                <button type="button" id="open">Open dialog</button>
+            </div>
+        </div>
+        <details style="margin-top: 16px">
+            <summary>Details: show record</summary>
+            <pre>v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA…</pre>
+        </details>
+
+        <dialog id="dialog">
+            <form method="dialog" class="stack">
+                <h3>Delete record?</h3>
+                <p class="muted">The record example.com A 192.0.2.1 will be removed.</p>
+                <div class="row">
+                    <button value="cancel">Cancel</button>
+                    <button value="delete" class="danger">Delete</button>
+                </div>
+            </form>
+        </dialog>
+
+        <h2>Data</h2>
+        <dl class="kv">
+            <dt>Record</dt>
+            <dd><code>v=spf1 -all</code></dd>
+            <dt>Status</dt>
+            <dd><span class="badge ok">OK</span></dd>
+            <dt>Lookups</dt>
+            <dd>1 / 10</dd>
+        </dl>
+
+        <h3 style="margin-top: 24px">Table</h3>
+        <table>
+            <caption>Records of example.com</caption>
+            <thead>
+                <tr><th>Name</th><th>Type</th><th>Value</th><th class="num">TTL</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>@</td><td>A</td><td>192.0.2.1</td><td class="num">3600</td></tr>
+                <tr><td>@</td><td>MX</td><td>10 mail.example.com</td><td class="num">3600</td></tr>
+                <tr><td>www</td><td>CNAME</td><td>example.com</td><td class="num">300</td></tr>
+            </tbody>
+        </table>
+
+        <h3 style="margin-top: 24px">Tabs</h3>
+        <div class="tabs">
+            <button type="button" class="active">IPv4</button>
+            <button type="button">IPv6</button>
+        </div>
+
+        <h2>Status and feedback</h2>
+        <div class="stack">
+            <div class="row">
+                <span class="badge">Info</span>
+                <span class="badge ok">OK</span>
+                <span class="badge warn">Warning</span>
+                <span class="badge err">Problem</span>
+                <span class="spinner" aria-label="Loading"></span>
+                <span class="help" tabindex="0" data-tip="SPF lists the servers allowed to send mail for a domain."></span>
+            </div>
+            <p class="ok-text">Saved.</p>
+            <p class="warn-text">Key is 1024 bits; 2048 is recommended.</p>
+            <p class="err-text">Please enter a valid domain.</p>
+            <progress value="60" max="100"></progress>
+            <meter value="0.9" low="0.3" high="0.7" optimum="1"></meter>
+            <div class="empty">
+                <span>No records yet</span>
+                <button type="button" class="primary">Add record</button>
+            </div>
+        </div>
+
+        <h2>Text</h2>
+        <div class="prose">
+            <p>Body text with <strong>strong</strong>, <a href="#text">a link</a>, <code>inline code</code>, <kbd>Ctrl</kbd> + <kbd>K</kbd>, <mark>marked</mark> and <abbr title="Sender Policy Framework">SPF</abbr>.</p>
+            <blockquote>A quote or a note set apart from the text.</blockquote>
+            <ul>
+                <li>List item</li>
+                <li>Another item</li>
+            </ul>
+            <p><small>Small print, like a footnote.</small></p>
+        </div>
+        <hr>
+        <p class="hint">Hint text. <span class="faint">Faint text.</span></p>
+    </div>
+
+    <script>
+        const theme = document.getElementById('theme')
+        theme.addEventListener('click', () => {
+            const on = document.documentElement.dataset.theme !== 'accessible'
+            if (on) document.documentElement.dataset.theme = 'accessible'
+            else delete document.documentElement.dataset.theme
+            theme.textContent = 'Accessible theme: ' + (on ? 'on' : 'off')
+            theme.setAttribute('aria-pressed', on)
+        })
+        document.getElementById('open').addEventListener('click', () => document.getElementById('dialog').showModal())
+    </script>
+</body>
+</html>
