@@ -139,7 +139,7 @@ watchEffect(() => {
                 <a href="/privacy" target="_blank">Privacy Policy</a>
                 <a href="/impress" target="_blank">Impressum</a>
                 <a href="mailto:contact.tools@ignore-me.com" target="_blank">Contact</a>
-                <a href="https://open-kijuxi.com/Ignore-Me/tools/src/branch/v1.1.0" target="_blank">v1.1.0</a>
+                <a href="https://github.com/Endjunjor/ignore-me-tools/tree/v1.1.0" target="_blank">v1.1.0</a>
                 <span>© 2026 Endjunjor | All Rights Reserved</span>
             </footer>
         </div>
